@@ -1,13 +1,23 @@
 Django 1.1 is required
 
-2.2 Configuration
+1.0 Configuration
 
-Assuming you've done:
+1.0.1 Starting a new project
+
+Start a new project using django:
 <pre>  django-admin.py startproject mycms</pre>
 
+1.0.2 Enabling the admin
+
+Like any standard Django application, you need to enable the built in administration. In mycms/settings.py, add to INSTALLED_APPS <pre>'django.contrib.admin',</pre>
+In urls.py uncomment the lines:
+<pre># from django.contrib import admin
+# admin.autodiscover()</pre> and <pre># (r'^admin/', include(admin.site.urls)),</pre>
+
+1.0.3 Enabling feincms
+
 In settings.py you need to add
-<pre>   'feincms',
-   'django.contrib.admin',</pre> to INSTALLED_APPS.
+<pre>'feincms',</pre> to INSTALLED_APPS.
 
 The customized administration interface needs some media and javascript libraries, which you have to make available to the browser. You should publish the content ot the folder feincms/media/feincms/ somewhere on your site and set the FEINCMS_ADMIN_MEDIA to the location. You can do this either by copying the media files into your media folder or by installing a symlink to the correct place. Add
 <pre>  FEINCMS_ADMIN_MEDIA = '/feincms_media/'</pre>
@@ -17,7 +27,7 @@ Please note that the feincms module will not create or need any database tables,
 
 The tools contained in FeinCMS can be used for many CMS-related activities. The most common use of a CMS is to manage a hierarchy of pages and this is the most advanced module of FeinCMS too. Please proceed to Using the built-in page module to find out how you can get the page module up and running.
 
-3.1. Activating the page module and creating content types
+1.0.4 Activating the page module and creating content types
 
 To activate the page module, you need to have followed the instructions in Installation instructions and then you can add to your INSTALLED_APPS:
 <pre>  'feincms.module.page',</pre>
@@ -32,7 +42,7 @@ Now just run
 <pre>   manage.py syncdb</pre>
 (Move 3.2 Setting up Admin to later or earlier?)
 
-3.3. Wiring up the views
+1.0.5 Wiring up the views
 
 Just add the following lines to your urls.py to get a catch-all URL pattern:
 <pre>from django.contrib import admin
@@ -48,7 +58,7 @@ More information can be found in Integrating FeinCMS and 3rd party apps with you
 
 ( 3.4 etc are not installation related)
 
-4. Templates
+1.1.0 Templates
 Now create a templates dir and put the following simplified code in a file called base.html
 
 <pre>{% load applicationcontent_tags feincms_tags feincms_page_tags %}
