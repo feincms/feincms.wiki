@@ -11,8 +11,7 @@ Start a new project using django:
 
 Like any standard Django application, you need to enable the built in administration. In mycms/settings.py, add to INSTALLED_APPS <pre>'django.contrib.admin',</pre>
 In urls.py uncomment the lines:
-<pre># from django.contrib import admin
-# admin.autodiscover()</pre> and <pre># (r'^admin/', include(admin.site.urls)),</pre>
+<pre># from django.contrib import admin</pre><pre>admin.autodiscover()</pre> and <pre># (r'^admin/', include(admin.site.urls)),</pre>
 
 1.0.3 Enabling feincms
 
