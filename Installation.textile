@@ -40,13 +40,17 @@ Now just run
 <pre>
    manage.py syncdb
 </pre>
-(Move 3.2 Setting up Admin to later)
+(Move 3.2 Setting up Admin to later or earlier?)
 
 3.3. Wiring up the views
 
 Just add the following lines to your urls.py to get a catch-all URL pattern:
 <pre>
-urlpatterns += patterns(``,
+from django.contrib import admin
+admin.autodiscover()
+
+urlpatterns += patterns('',
+    (r'^admin/', include(admin.site.urls)),
     url(r'^$|^(.*)/$', 'feincms.views.base.handler'),
 )
 </pre>
@@ -57,7 +61,7 @@ More information can be found in Integrating FeinCMS and 3rd party apps with you
 ( 3.4 etc are not installation related)
 
 4. Templates
-Now create a templates dir and put the following code in a file called base.html
+Now create a templates dir and put the following simplified code in a file called base.html
 
 <pre>
 {% load applicationcontent_tags feincms_tags feincms_page_tags %}
@@ -76,4 +80,38 @@ Now create a templates dir and put the following code in a file called base.html
 </html>
 </pre>
 
+Now to make this work we need a page model that maps to this template.
+in models.py we may use:
+<pre>
+from django.utils.translation import ugettext_lazy as _
+
+from feincms.module.page.models import Page
+from feincms.content.richtext.models import RichTextContent
+from feincms.content.image.models import ImageContent
+
+Page.register_extensions('datepublisher', 'translations') # Example set of extensions
+
+Page.register_templates({
+    'title': _('Standard template'),
+    'path': 'base.html',
+    'regions': (
+        ('main', _('Main content area')),
+        ),
+    })
+
+Page.create_content_type(RichTextContent)
+Page.create_content_type(ImageContent, POSITION_CHOICES=(
+    ('block', _('block')),
+    ('left', _('left')),
+    ('right', _('right')),
+    ))
+</pre>
+
+register_extensions() gives a Page additional features.
+register_templates() specifies a name, template file and a set of named regions that the admin functions can use (?)
+create_content_type() allows additional content objects ?
+
+At this point feincms has enough information to render a page ... but no content to render.
+
+To create content we need to setup the admin interfaces (or should this be done first?)
 (More later)
