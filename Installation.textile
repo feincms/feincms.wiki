@@ -1,3 +1,5 @@
+*NOTE: DON'T FOLLOW THESE INSTRUCTIONS* Nobody can seem to get this working. If you manage please post the fix below.
+
 Django 1.1 is required
 
 1.0 Configuration
@@ -93,4 +95,3 @@ urlpatterns += patterns('',
 )</pre>
 To integrate into a pre-existing site please see the documentation.
 
-*NOTE: DON'T FOLLOW THESE INSTRUCTIONS* Nobody can seem to get this working. If you manage please post the fix below.
