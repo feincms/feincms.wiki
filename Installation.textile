@@ -61,19 +61,19 @@ Add to settings.py:
 
 Next create a directory in your project folder called 'templates' and in there put in the file 'base.html':
 <pre>{% load applicationcontent_tags feincms_tags feincms_page_tags %}
-<html>
-<head>
-    <title>{{ feincms_page.title }}</title>
-</head>
-<body>
-    <h1>{{ feincms_page.title }}</h1>
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title>{{ feincms_page.title }}&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;{{ feincms_page.title }}&lt;/h1&gt;
 
-    <div id="main">
-        <h2>Main content</h2>
+    &lt;div id="main"&gt;
+        &lt;h2&gt;Main content&lt;/h2&gt;
         {% feincms_render_region feincms_page "main" request %}
-    </div>
-</body>
-</html></pre>
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
 
 1.0.6 Complete installation
 
