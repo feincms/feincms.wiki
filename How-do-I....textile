@@ -10,7 +10,7 @@ h2. .. make a MediaFile render differently based upon the page it is located?
 
 Say, you want to render a MediaFile differently when it's placed on the homepage (e.g. different size). Currently, fein doesn't have anything built in to do that. But you can abstract subclass MediaFile to do so; see this gist: http://gist.github.com/422237
 
-h2. .. link to a link within a 3rd party app?
+h2. .. link to a view within a 3rd party app?
 
 Feincms has a patched version of @reverse()@.  The patched reverse function only kicks in when the view specification contains a slash (f.e. with @{% url some3rdpartyapp.urls/home %}@). If you don't use a slash, you'll be stuck with a @NoReverseMatch@ error.
 
