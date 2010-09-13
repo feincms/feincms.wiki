@@ -1,0 +1,69 @@
+Django 1.1 is required
+
+2.2 Configuration
+
+Assuming you've done:
+  django-admin.py startproject mycms
+
+In settings.py you need to add
+   'feincms',
+   'django.contrib.admin',
+to INSTALLED_APPS.
+
+The customized administration interface needs some media and javascript libraries, which you have to make available to the browser. You should publish the content ot the folder feincms/media/feincms/ somewhere on your site and set the FEINCMS_ADMIN_MEDIA to the location. You can do this either by copying the media files into your media folder or by installing a symlink to the correct place. Add
+  FEINCMS_ADMIN_MEDIA = '/feincms_media/'
+if you're following
+
+Please note that the feincms module will not create or need any database tables, but you need to put it into INSTALLED_APPS because otherwise the templates in feincms/templates/ will not be found by the template loader.
+
+The tools contained in FeinCMS can be used for many CMS-related activities. The most common use of a CMS is to manage a hierarchy of pages and this is the most advanced module of FeinCMS too. Please proceed to Using the built-in page module to find out how you can get the page module up and running.
+
+3.1. Activating the page module and creating content types
+
+To activate the page module, you need to have followed the instructions in Installation instructions and then you can add to your INSTALLED_APPS:
+  'feincms.module.page',
+
+It might be a good idea to take a look at Page extension modules – the page model does have the minimum of features in the default configuration and you will probably want to enable several extensions. Normally you'd add these to INSTALLED_APPS but for now we'll stay with the single entry above.
+
+You need to create some content models too. No models are created by default, because there is no possibility to unregister models. A sane default might be to create ImageContent and RichTextContent models; you can do this by adding the following lines somewhere into your project, our example will use models.py file that will be processed anyway:
+
+ (as per docs)
+
+Now just run
+   manage.py syncdb
+
+(Move 3.2 Setting up Admin to later)
+
+3.3. Wiring up the views
+
+Just add the following lines to your urls.py to get a catch-all URL pattern:
+
+urlpatterns += patterns(``,
+    url(r'^$|^(.*)/$', 'feincms.views.base.handler'),
+)
+
+If you want to define a page as home page for the whole site, you can give it an override_url value of '/'.
+
+More information can be found in Integrating FeinCMS and 3rd party apps with your site
+
+( 3.4 etc are not installation related)
+
+4. Templates
+Now create a templates dir and put the following code in a file called base.html
+
+{% load applicationcontent_tags feincms_tags feincms_page_tags %}
+<html>
+<head>
+    <title>{{ feincms_page.title }}</title>
+</head>
+<body>
+    <h1>{{ feincms_page.title }}</h1>
+
+    <div id="main">
+        <h2>Main content</h2>
+        {% feincms_render_region feincms_page "main" request %}
+    </div>
+</body>
+</html>
+
+(More later)
