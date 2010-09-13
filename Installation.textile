@@ -92,3 +92,5 @@ urlpatterns += patterns('',
     url(r'^$|^(.*)/$', 'feincms.views.base.handler'),
 )</pre>
 To integrate into a pre-existing site please see the documentation.
+
+*NOTE: DON'T FOLLOW THESE INSTRUCTIONS* Nobody can seem to get this working. If you manage please post the fix below.
