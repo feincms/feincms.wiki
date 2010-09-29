@@ -1,4 +1,10 @@
-h2. .. use a MediaFile in my '3rd' party models?
+h2. …set a page as the front page/index of the site.
+
+1. Edit the page you want as front page in the administration interface.
+2. Set “Other options” » “Override URL” to “/” (a single slash, no nothing else).
+3. View your front page and enjoy the results.
+
+h2. …use a MediaFile in my '3rd' party models?
 
 Just include a ForeignKey to the MediaFile model in your own models. Unfortunately, the template choosing mechanism inside MediaFileContent isn't implemented in a reusable way yet, but this shouldn't stop you from at least using the media file for your own media.
 
@@ -6,11 +12,11 @@ In your apps models.py:
 @from feincms.module.medialibrary.models import MediaFile@
 @photo = models.ManyToManyField(MediaFile)@
 
-h2. .. make a MediaFile render differently based upon the page it is located?
+h2. …make a MediaFile render differently based upon the page it is located?
 
 Say, you want to render a MediaFile differently when it's placed on the homepage (e.g. different size). Currently, fein doesn't have anything built in to do that. But you can abstract subclass MediaFile to do so; see this gist: http://gist.github.com/422237
 
-h2. .. link to a view within a 3rd party app?
+h2. …link to a view within a 3rd party app?
 
 Feincms has a patched version of @reverse()@.  The patched reverse function only kicks in when the view specification contains a slash (f.e. with @{% url some3rdpartyapp.urls/home %}@). If you don't use a slash, you'll be stuck with a @NoReverseMatch@ error.
 
