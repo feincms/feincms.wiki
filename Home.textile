@@ -1,2 +1,5 @@
 Welcome to the feincms wiki!
+
+There is not a whole lot of content here, but checkout [[Installation]] and [[How do I...]] to get started.
+
 [[home]]
