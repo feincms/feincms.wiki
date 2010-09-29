@@ -1,4 +1,4 @@
-h2. …set a page as the front page/index of the site.
+h2. …set a page as the front page/index of the site?
 
 1. Edit the page you want as front page in the administration interface.
 2. Set “Other options” » “Override URL” to “/” (a single slash, no nothing else).
