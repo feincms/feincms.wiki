@@ -31,7 +31,7 @@ The customized administration interface needs some media and javascript librarie
 1.0.4 Add and register the basic models
 
 Create an application using django:
-<pre>python manage.py createapp myapp</pre>
+<pre>python manage.py startapp myapp</pre>
 
 Edit myapp/models.py to register your content models. The following example adds RichTextContent and ImageContent, and also adds the publish-date and translation extensions:
 <pre>from django.utils.translation import ugettext_lazy as _
