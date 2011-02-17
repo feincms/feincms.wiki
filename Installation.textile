@@ -33,7 +33,8 @@ The customized administration interface needs some media and javascript librarie
 Create an application using django:
 <pre>python manage.py startapp myapp</pre>
 
-Edit myapp/models.py to register your content models. The following example adds RichTextContent and ImageContent, and also adds the publish-date and translation extensions:
+Edit myapp/models.py to register your content models. The following example adds RichTextContent and ImageContent, and also adds the publish-date and translation extensions: See [[http://docs.djangoproject.com/en/dev/topics/i18n/internationalization/]for an explanation of the _ shortcut for ugettext_lazy.
+
 <pre>from django.utils.translation import ugettext_lazy as _
 
 from feincms.module.page.models import Page
