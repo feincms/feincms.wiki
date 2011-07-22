@@ -1,5 +1,5 @@
 Welcome to the feincms wiki!
 
-There is not a whole lot of content here, but checkout [[Installation]] and [[How do I...]] to get started.
+There is not a whole lot of content here, but checkout "Installation":http://www.feinheit.ch/media/labs/feincms/installation.html and [[How do I...]] to get started.
 
 [[home]]
