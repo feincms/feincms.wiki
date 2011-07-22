@@ -1,3 +1,5 @@
+*OUTDATED, SEE: "Installation instructions":http://www.feinheit.ch/media/labs/feincms/installation.html*
+
 *NOTE: DON'T FOLLOW THESE INSTRUCTIONS* Nobody can seem to get this working. If you manage please post the fix below.
 
 Django 1.1 is required
