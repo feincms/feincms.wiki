@@ -18,10 +18,17 @@ Say, you want to render a MediaFile differently when it's placed on the homepage
 
 h2. …link to a view within a 3rd party app?
 
-Feincms has a patched version of @reverse()@.  The patched reverse function only kicks in when the view specification contains a slash (f.e. with @{% url some3rdpartyapp.urls/home %}@). If you don't use a slash, you'll be stuck with a @NoReverseMatch@ error.
+Use @app_reverse@. 
+
+@from feincms.content.application.models import app_reverse@
+@app_reverse('home', 'some3rdpartyapp.urls')@
+
+Or, inside templates:
+@{% load applicationcontent_tags %}@
+@{% app_reverse "home" "some3rdpartyapp.urls" %}@
 
 ----
 
 h3. What's this
 
-This is a page with answers to simple questions about how to achieve something with feincms. Please note that this page is way from complete, if you have anything interesting to add, please feel free to do so.
+This is a page with answers to simple questions about how to achieve something with FeinCMS. Please note that this page is way from complete, if you have anything interesting to add, please feel free to do so.
